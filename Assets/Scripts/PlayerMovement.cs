@@ -34,23 +34,25 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        grounded = Physics.Raycast(transform.position, Vector3.down, playerHeight * 0.5f + 0.2f, groundLayer);
+        grounded = Physics.Raycast(transform.position, Vector3.down, playerHeight * 0.5f + 0.5f, groundLayer);
 
         if (Keyboard.current[jump].wasPressedThisFrame)
         {
             Debug.Log("Jumped");
             Jump();
         }
-        
+
         MyInput();
 
         if (grounded)
         {
             rb.linearDamping = groundDrag;
+            moveSpeed = 50f;
         }
         else
         {
-            rb.linearDamping = 0;
+            rb.linearDamping = 3;
+            moveSpeed = 5f;
         }
         SpeedControl();
     }
